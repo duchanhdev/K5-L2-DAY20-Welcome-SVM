@@ -1,1 +1,7 @@
 ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,clip_157,30,"Biển tròn viền đỏ treo dưới cầu vượt; pre-label #0 gán traffic_light, track tắt/bật f30-36","traffic_sign | traffic_light",B,R-SIGN-02,,đã chốt ở v0: traffic_sign
+EC-02,clip_354,10,"Đèn mũi tên đỏ rẽ trái nằm chung thân với đèn tròn (x≈585); pre-label tách thành 3 track #2 #7 #8","một hộp cả thân đèn | hai hộp riêng",B,R-SIGN-02,,đã chốt ở v0: một hộp cả thân đèn
+EC-03,clip_243,0,"Biển xanh nhỏ (tên đường/số nhà) trên cây bên phải; pre-label #0 gán traffic_sign group=other","information | không gán",B,R-SIGN-02,,đã chốt ở v0: không gán
+EC-04,clip_354,0,"Hai vật tròn tối sát mép trái trên cột sơn đỏ-trắng là mặt sau biển tròn; pre-label #3-#6 gán traffic_light","traffic_light | traffic_sign | không gán",A,R-SIGN-02,,đã chốt ở v0: không gán (mặt sau biển)
+EC-05,clip_157,45,"Biển quảng cáo trên cầu vượt; pre-label #1 f45-48 gán traffic_sign hộp rộng 551 px","traffic_sign | không gán",A,R-SIGN-02,,đã chốt ở v0: không gán
+EC-06,clip_086,40,"Đêm, mặt đường ướt: vạch làn bị xe máy che gần hết, có vệt phản chiếu đèn hậu đỏ dễ nhầm là vạch","vẽ liền qua chỗ che | dừng track | không vẽ",,R-LANE-01,,mở

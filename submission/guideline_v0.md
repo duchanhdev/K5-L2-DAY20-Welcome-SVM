@@ -30,7 +30,7 @@ Khuôn: `[R-<NHÓM>-<số>] Khi <kịch bản>, thì <lớp | thuộc tính | h�
 - **[R-LANE-02]** `position`: L1/R1 = vạch trái/phải sát làn xe mình (ở `clip_086`: vàng liền = L1, trắng đứt = R1); L2/R2 = vạch kế tiếp; xa hơn = `other`. `kind=double` → **một** polyline ở giữa hai vạch.
 - **[R-MARK-01]** crosswalk: **một** polygon 4–6 điểm bao toàn bộ dải vạch; phần ngoài khung cắt theo mép ảnh.
 - **[R-SIGN-01]** traffic_light, traffic_sign: hộp sát mép vật, gán khi cạnh ngắn **≥ 8 px** (đèn xa ở `clip_354` rộng 9–12 px). Vật bị mép ảnh cắt: hộp phần thấy được.
-- **[R-SIGN-02]** Là `traffic_sign`: biển QCVN 41 nhìn **mặt trước**, `group` cấm (P) `prohibitory`, hiệu lệnh (R) `mandatory`, cảnh báo (W) `warning`, chỉ dẫn (I) `information`, biển phụ (S) `supplementary`. **Không** gán: biển quảng cáo, bảng hiệu cửa hàng, mặt sau biển. Bảng **đếm ngược** không phải đèn riêng. (−) pre-label `clip_157` #1 f45–48 hộp 551 px là billboard; `clip_354` #3–#6 ở mép trái là mặt sau biển tròn, không phải đèn.
+- **[R-SIGN-02]** Là `traffic_sign`: biển QCVN 41 nhìn **mặt trước**, `group` cấm (P) `prohibitory`, hiệu lệnh (R) `mandatory`, cảnh báo (W) `warning`, chỉ dẫn (I) `information`, biển phụ (S) `supplementary`. **Không** gán: biển quảng cáo, bảng hiệu cửa hàng, mặt sau biển. Bảng **đếm ngược** không phải đèn riêng. Biển tên đường, biển số nhà không gán. Biển tròn treo dưới cầu vượt là `traffic_sign` (`clip_157` f30–36). Đèn mũi tên và đèn tròn chung một thân đèn → **một** hộp cho cả thân, `color` theo đèn đang sáng (`clip_354` f10). (−) pre-label `clip_157` #1 f45–48 hộp 551 px là billboard; `clip_354` #3–#6 ở mép trái là mặt sau biển tròn, không phải đèn.
 
 ## 4. Review pre-label và xuất file
 
@@ -41,8 +41,5 @@ Khuôn: `[R-<NHÓM>-<số>] Khi <kịch bản>, thì <lớp | thuộc tính | h�
 
 ## 5. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
 
-- Biển tên đường / số nhà xanh nhỏ (`clip_243` f0): `information` hay không gán?
-- Biển tròn đỏ dưới cầu vượt `clip_157` f30–36 bị pre-label gọi là đèn: chốt là `traffic_sign`?
 - Xe đổi làn: `position` không đổi được trong track → giữ track hay mở track mới?
-- Vạch làn bị che gần hết ở `clip_086`: bao nhiêu % chiều dài thì bỏ, không vẽ?
-- Đèn mũi tên trái bên cạnh đèn tròn (`clip_354`): một hộp hay hai hộp?
+- Vạch làn bị xe máy che gần hết ở `clip_086` (f40–49): bao nhiêu % chiều dài thì bỏ, không vẽ?
