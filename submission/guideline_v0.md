@@ -1,36 +1,41 @@
-# Guideline v0 · Nhóm Welcome · Road v2.0 · Ngày …
+# Guideline v0 · Nhóm WELCOME · Road v2.0 · Ngày …
 
-> NHÁP do Claude soạn trước buổi. Nhóm (Guideline owner: Nguyễn Tiến Thịnh) xem clip thật, sửa ngưỡng rồi mới xuất PDF `guideline_v0.pdf`. Chỉ gán phần tử đường, không gán xe, người.
+> Tối đa một trang. Chỉ gán phần tử đường, **không gán xe, người**. Clip 10 s · 5 fps · 50 frame · 1280×720. CVAT **Track mode**, xuất CVAT for video 1.1. Pre-label (YOLOE-26s-seg) chỉ có `traffic_light`/`traffic_sign` và luôn để `group=other`: **phải sửa**, không nhận nguyên.
 
 ## 1. Lớp cốt lõi (5 lớp) và lý do
 
-Dùng đúng 5 lớp này cho cả hai vòng trên overlap `clip_086` và 6 clip riêng.
-
 | Lớp | Kiểu | Thuộc tính bắt buộc | Vì sao chọn (theo clip của nhóm) |
 |---|---|---|---|
-| lane | polyline | position, style, color, kind | `clip_086` (overlap, đêm) có phần tử chính là lane; cho đo độ lệch polyline và kappa `lane.style`, `lane.color` |
-| road_curb | polyline | — | phần tử chính của `clip_024`, `clip_126` |
-| crosswalk | polygon | — | phần tử chính của `clip_233` |
-| traffic_light | rectangle | color (đổi theo thời gian), type | `clip_011`, `clip_354`; cho đo flicker và kappa `traffic_light.color` |
-| traffic_sign | rectangle | group | `clip_157`; cho đo kappa `traffic_sign.group` |
+| lane | polyline | position, style, color, kind | Overlap `clip_086` (đêm): vạch vàng liền bên trái, vạch trắng đứt bên phải làn xe mình; đo độ lệch polyline, kappa `style`, `color` |
+| road_curb | polyline | — | `clip_024`, `clip_126` (vỉa hè); vỉa sơn đỏ-trắng ở `clip_011`, `clip_157`, đảo giao thông `clip_354` |
+| crosswalk | polygon | — | `clip_233` (f49), `clip_354` (cả clip), `clip_011` (f0) |
+| traffic_light | rectangle | color (đổi theo thời gian), type | `clip_354`: 3 cụm đèn đỏ ở xa, có đèn mũi tên và bảng đếm ngược; đo flicker, kappa `color` |
+| traffic_sign | rectangle | group | `clip_157`, `clip_243`; `clip_086` có biển chỉ dẫn xanh (f≈20–30) và biển cấm đỗ (f≈40–49) |
 
-Không gán: drivable, road_arrow, road_text, stop_line (polygon lớn hoặc ít xuất hiện trong clip của nhóm). Mũi tên ở `clip_011` ghi vào edge_cases.csv, không gán.
+Không gán: `drivable`, `road_text`, `stop_line`, `road_arrow` (không clip nào có làm phần tử chính; ghi vào edge_cases.csv nếu gặp).
 
 ## 2. Năm quy tắc quan trọng nhất cho video
 
-Khuôn: `[R-<NHÓM>-<số>] Khi <kịch bản>, thì <lớp | thuộc tính | hình học> phải <hành vi>, đạt <tiêu chí đo được>.`
-Nguồn: Road v2.0 · phiên bản v0. Ngưỡng trong ngoặc vuông là giá trị nháp, nhóm chốt sau khi xem clip.
+Khuôn: `[R-<NHÓM>-<số>] Khi <kịch bản>, thì <lớp | thuộc tính | hình học> phải <hành vi>, đạt <tiêu chí đo được>.` Nguồn: Road v2.0 · v0.
 
-1. **[R-TRK-01]** Khi một phần tử còn trong khung hình, thì nó phải giữ đúng một track ID suốt clip, đạt 0 ID switch trên overlap clip. Ví dụ dương: vạch đứt là một polyline. Ví dụ âm: tách vạch đứt thành nhiều track.
-2. **[R-TRK-02]** Khi xe hoặc người che phần tử ≤ [5] frame liên tiếp, thì giữ nguyên track và bật `occluded`; không tạo track mới. Đạt: số track mới sau che = 0.
-3. **[R-TRK-03]** Khi phần tử rời khung hình hoặc bị che > [5] frame, thì kết thúc track ở frame cuối còn thấy (outside), không kéo nội suy qua khoảng không thấy.
-4. **[R-TRK-04]** Khi phần tử xuất hiện lại sau khi đã kết thúc, hoặc là vật mới, thì mở track mới. Chỉ được nối lại vào track cũ khi chắc chắn cùng một vật.
-5. **[R-LIGHT-01]** Khi đèn đổi màu thật, thì `traffic_light.color` đổi đúng frame đèn đổi; một đèn không được đổi qua lại trong < [3] frame. Đạt: 0 ca flicker (check_tracks không báo QCV-22).
+1. **[R-TRK-01] ID ổn định.** Khi một phần tử còn thấy trong khung hình, thì nó giữ **một track ID** suốt clip; vạch đứt là **một** polyline nối qua các khoảng trống. Đạt: 0 ID switch, 0 ứng viên QCV-21. (−) pre-label `clip_354` tách một đèn ở x≈585 thành 3 track #2, #7, #8.
+2. **[R-TRK-02] Khi bị che.** Khi xe/người che phần tử **≤ 5 frame (1 s)**, thì giữ track, bật `occluded`, vẽ vị trí ước lượng. Vạch làn bị xe máy che một đoạn mà hai đầu vẫn thấy → vẽ liền qua chỗ che. Đạt: 0 track mới sau che, 0 QCV-24 "vắng giữa chừng". (−) pre-label `clip_157` #0 tắt/bật ở f32, f35, f37.
+3. **[R-TRK-03] Kết thúc track.** Khi phần tử ra khỏi khung hình, bị che **> 5 frame** hoặc nhỏ hơn ngưỡng ở R-SIGN-01, thì đặt `outside` từ frame đầu tiên không còn thấy; không nội suy qua đoạn không thấy.
+4. **[R-TRK-04] Bắt đầu track mới.** Khi một vật mới vào khung hình và đạt ngưỡng R-SIGN-01, thì mở track ở **frame đầu tiên** thấy rõ nó; vật đã kết thúc rồi quay lại → track mới. Không tạo track **< 3 frame**. Đạt: 0 QCV-24 track ngắn.
+5. **[R-LIGHT-01] Màu đèn theo thời gian.** Khi đèn đổi màu thật, thì `color` đổi **đúng frame** màu mới sáng; mỗi màu giữ **≥ 3 frame**. Mũi tên sáng → màu của mũi tên. Đèn bị cây che hoặc không đọc được màu → `unknown`; tắt rõ → `off`; vàng nhấp nháy → `type=beacon`, giữ `yellow`. Đạt: 0 QCV-22. (−) pre-label `clip_354` #0: red 28 / unknown 22 frame, 3 ứng viên flicker.
 
-Hình học: lane và road_curb vẽ từ gần ra xa, nằm trên tâm vạch, lệch ≤ 5 px (quy ước Day 11), thêm điểm ở chỗ cong. Đèn và biển < [8] px không gán, hộp sát mép.
+## 3. Quy ước hình học và đối tượng
 
-## 3. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
+- **[R-LANE-01]** lane, road_curb: vẽ **từ đáy ảnh lên xa**, đi một chiều, 3–6 điểm; lane nằm trên **tâm vạch**, curb trên mép tiếp giáp mặt đường; lệch ≤ 5 px. Dừng ở chỗ vạch **còn phân biệt rõ** (ở `clip_086` khoảng y≈520–540, nơi xe dày). Vệt phản chiếu đèn hậu trên mặt đường ướt (`clip_086` f40–49) **không** phải vạch. Keyframe ≤ 5 frame; không nhảy > 10 px giữa 2 frame (QCV-23).
+- **[R-LANE-02]** `position`: L1/R1 = vạch trái/phải sát làn xe mình (ở `clip_086`: vàng liền = L1, trắng đứt = R1); L2/R2 = vạch kế tiếp; xa hơn = `other`. `kind=double` → **một** polyline ở giữa hai vạch.
+- **[R-MARK-01]** crosswalk: **một** polygon 4–6 điểm bao toàn bộ dải vạch; phần ngoài khung cắt theo mép ảnh.
+- **[R-SIGN-01]** traffic_light, traffic_sign: hộp sát mép vật, gán khi cạnh ngắn **≥ 8 px** (đèn xa ở `clip_354` rộng 9–12 px). Vật bị mép ảnh cắt: hộp phần thấy được.
+- **[R-SIGN-02]** Là `traffic_sign`: biển QCVN 41 nhìn **mặt trước**, `group` cấm (P) `prohibitory`, hiệu lệnh (R) `mandatory`, cảnh báo (W) `warning`, chỉ dẫn (I) `information`, biển phụ (S) `supplementary`. **Không** gán: biển quảng cáo, bảng hiệu cửa hàng, mặt sau biển. Bảng **đếm ngược** không phải đèn riêng. (−) pre-label `clip_157` #1 f45–48 hộp 551 px là billboard; `clip_354` #3–#6 ở mép trái là mặt sau biển tròn, không phải đèn.
 
-- Vạch mờ hoặc chói đèn trong cảnh đêm (`clip_086`): gán hay bỏ?
-- Biển phụ đi kèm biển chính: một hộp hay hai (`group=supplementary`)?
-- Đèn đếm ngược và đèn bị che một phần: gán `color` là gì khi không thấy rõ?
+## 4. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
+
+- Biển tên đường / số nhà xanh nhỏ (`clip_243` f0): `information` hay không gán?
+- Biển tròn đỏ dưới cầu vượt `clip_157` f30–36 bị pre-label gọi là đèn: chốt là `traffic_sign`?
+- Xe đổi làn: `position` không đổi được trong track → giữ track hay mở track mới?
+- Vạch làn bị che gần hết ở `clip_086`: bao nhiêu % chiều dài thì bỏ, không vẽ?
+- Đèn mũi tên trái bên cạnh đèn tròn (`clip_354`): một hộp hay hai hộp?
