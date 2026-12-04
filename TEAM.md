@@ -2,7 +2,7 @@
 
 - Level học: L2
 - Hình thức: nhóm
-- Mã nhóm hoặc mã cá nhân Coach cấp: … (chờ Coach cấp; chưa có thì xem trước bằng `WELCOME`)
+- Mã nhóm hoặc mã cá nhân Coach cấp: WELCOME
 - Làm cá nhân: nhóm đối chiếu trên overlap clip (mã + tài khoản GitHub): không áp dụng
 
 | Tài khoản GitHub | Vai vòng 1 → vòng 2 | Phần việc hoặc tệp phụ trách |
