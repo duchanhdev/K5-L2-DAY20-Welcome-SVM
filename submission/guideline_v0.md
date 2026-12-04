@@ -32,7 +32,14 @@ Khuôn: `[R-<NHÓM>-<số>] Khi <kịch bản>, thì <lớp | thuộc tính | h�
 - **[R-SIGN-01]** traffic_light, traffic_sign: hộp sát mép vật, gán khi cạnh ngắn **≥ 8 px** (đèn xa ở `clip_354` rộng 9–12 px). Vật bị mép ảnh cắt: hộp phần thấy được.
 - **[R-SIGN-02]** Là `traffic_sign`: biển QCVN 41 nhìn **mặt trước**, `group` cấm (P) `prohibitory`, hiệu lệnh (R) `mandatory`, cảnh báo (W) `warning`, chỉ dẫn (I) `information`, biển phụ (S) `supplementary`. **Không** gán: biển quảng cáo, bảng hiệu cửa hàng, mặt sau biển. Bảng **đếm ngược** không phải đèn riêng. (−) pre-label `clip_157` #1 f45–48 hộp 551 px là billboard; `clip_354` #3–#6 ở mép trái là mặt sau biển tròn, không phải đèn.
 
-## 4. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
+## 4. Review pre-label và xuất file
+
+- **Review:** nạp `_model.xml` vào task cùng video (Upload annotations → CVAT for video 1.1). Mỗi track xét theo mục 2–3: đúng → **accept**; sai hình, thuộc tính, vòng đời → **edit**; không phải vật cần gán → **delete**; vật bị bỏ sót → thêm track (**missed**). Giữ nguyên file `_model.xml` gốc.
+- **Xuất:** Actions → Export task dataset → **CVAT for video 1.1**, **tắt Save images**; giải nén, chỉ lấy `annotations.xml`.
+- **Tên:** `WELCOME_<clip>_<bídanh>.xml` (bí danh liền, không dấu, giữ nguyên ở v0 và v1: `lam`, `tuananh`, `hung`, `team-gold`); bản review pre-label `WELCOME_clip_354_review.xml`. Task CVAT đặt tên đúng mã clip, giữ tên video gốc.
+- **Nơi lưu:** `prelabel/` · vòng 1 `cvat_export/v0/` (lưu **trước khi** trao đổi) · vòng 2 `cvat_export/v1/` (lưu **trước khi** phân xử). Chạy `cvat_video scrub` trước khi nộp; sai định dạng thì xuất lại, không sửa tay XML.
+
+## 5. Ca chưa rõ (để ngỏ, ghi vào edge_cases.csv)
 
 - Biển tên đường / số nhà xanh nhỏ (`clip_243` f0): `information` hay không gán?
 - Biển tròn đỏ dưới cầu vượt `clip_157` f30–36 bị pre-label gọi là đèn: chốt là `traffic_sign`?
