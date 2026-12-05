@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>WELCOME · Day 20 · Xưởng nhãn video Road</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1b1f24; }
+  .slide { width: 1280px; height: 720px; padding: 44px 56px; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #5b6573; margin: 0 0 6px; }
+  h1 { font-size: 36px; margin: 0 0 22px; line-height: 1.15; }
+  h2 { font-size: 20px; margin: 0 0 10px; color: #2d3748; }
+  p, li { font-size: 19px; line-height: 1.4; margin: 4px 0; }
+  ul { margin: 0; padding-left: 22px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cols3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+  .stat { border: 1px solid #d6dbe1; border-radius: 10px; padding: 14px 16px; }
+  .stat .v { font-size: 40px; font-weight: 700; line-height: 1.1; }
+  .stat .l { font-size: 15px; color: #5b6573; }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  th, td { border-bottom: 1px solid #d6dbe1; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { color: #5b6573; font-weight: 600; font-size: 15px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bad { color: #b42318; font-weight: 700; }
+  .ok { color: #067647; font-weight: 700; }
+  .wait { background: #fff4d6; border: 1px dashed #c48a00; color: #7a5600; padding: 1px 6px; border-radius: 4px; font-size: .9em; white-space: nowrap; }
+  .box { border-left: 4px solid #3d5a80; background: #f4f6f9; padding: 12px 16px; border-radius: 0 8px 8px 0; }
+  .foot { position: absolute; bottom: 18px; left: 56px; right: 56px; font-size: 13px; color: #8a93a0; display: flex; justify-content: space-between; }
+  .flow { display: flex; gap: 8px; align-items: center; margin: 4px 0 22px; flex-wrap: wrap; }
+  .flow span { border: 1px solid #b8c2cc; border-radius: 6px; padding: 6px 10px; font-size: 16px; }
+  .flow b { color: #8a93a0; }
+  code { font-family: Consolas, monospace; font-size: .9em; background: #eef1f4; padding: 0 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <p class="kicker">1 · Clip và pre-label</p>
+  <h1>Pre-label YOLOE trên clip_354: 0% dùng được nguyên</h1>
+  <div class="cols3">
+    <div class="stat"><div class="v">0%</div><div class="l">accept (0/9 track)</div></div>
+    <div class="stat"><div class="v">11%</div><div class="l">edit (1/9)</div></div>
+    <div class="stat"><div class="v bad">89%</div><div class="l">delete (8/9)</div></div>
+    <div class="stat"><div class="v">3</div><div class="l">track missed nhóm bổ sung</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Clip của nhóm (10 s · 5 fps · 50 frame)</h2>
+      <ul>
+        <li>Overlap <code>clip_086</code>: Hà Nội, đêm, mặt đường ướt; phần tử chính lane</li>
+        <li>6 clip riêng: 011, 024, 126, 157, 233, 354 (ngày, chạng vạng)</li>
+        <li>5 lớp: lane, road_curb, crosswalk, traffic_light, traffic_sign</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Vì sao 8/9 track bị xoá</h2>
+      <ul>
+        <li>4 track là <b>mặt sau biển tròn</b>, không phải đèn (#3–#6)</li>
+        <li>1 track ôm <b>đồng hồ đếm ngược</b> (#1)</li>
+        <li>1 đèn mũi tên bị tách thành <b>3 track</b> (#2, #7, #8)</li>
+        <li>Bỏ sót 2 biển cấm nhỏ (~18 px); đèn chính để unknown 22/50 frame</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Nguồn: prelabel_report.md · YOLOE-26s-seg, conf 0,15</span><span>WELCOME · Day 20</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">2 · Quy trình và phân vai</p>
+  <h1>Gán độc lập → đo → sửa luật qua CR → QA bằng số</h1>
+  <div class="flow">
+    <span>Guideline v0</span><b>→</b><span>Pre-label review</span><b>→</b><span>Vòng 1 độc lập (3 người)</span><b>→</b><span>IAA v0</span><b>→</b><span>Triage A/B/C + CR</span><b>→</b><span>Vòng 2 theo v1</span><b>→</b><span>Team-gold + QC 60 nhãn</span><b>→</b><span>Quyết định</span>
+  </div>
+  <table>
+    <tr><th>Thành viên</th><th>Vòng 1</th><th>Vòng 2</th></tr>
+    <tr><td>Doãn Tùng Lâm (<code>lam</code>)</td><td>Data lead + annotator</td><td>Kiểm chéo clip của Hùng; scrub, verify, nộp</td></tr>
+    <tr><td>Trần Tuấn Anh (<code>tuananh</code>)</td><td>Annotator + review pre-label clip_354</td><td>Kiểm chéo clip của Lâm</td></tr>
+    <tr><td>Hoàng Mạnh Hùng (<code>hung</code>)</td><td>Annotator</td><td>Kiểm chéo clip của Tuấn Anh</td></tr>
+    <tr><td>Nguyễn Đức Hạnh</td><td>Reviewer/QA, đo IAA</td><td>Phân xử team-gold, QC ≥ 60 nhãn, memo</td></tr>
+    <tr><td>Nguyễn Tiến Thịnh</td><td>Guideline owner, edge case, CR</td><td>Guideline v1 + changelog, QA phụ, slide</td></tr>
+  </table>
+  <p style="margin-top:16px">Luật nhóm: không sửa guideline miệng · mọi thay đổi qua CR · mọi kết luận có số. Kết quả: <b>14 edge case</b>, <b>6 CR</b>.</p>
+  <div class="foot"><span>Nguồn: TEAM.md, edge_cases.csv, cr_form.csv</span><span>WELCOME · Day 20</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">3 · Đồng thuận v0 → v1 (overlap clip_086, 3 annotator)</p>
+  <h1>F1 gộp 0,38–0,59 → 0,84–0,87; ID switch về 0 ở cả 3 cặp</h1>
+  <table>
+    <tr><th>Chỉ số (v0 → v1)</th><th class="num">lam↔tuananh</th><th class="num">lam↔hung</th><th class="num">tuananh↔hung</th></tr>
+    <tr><td>F1 gộp (micro)</td><td class="num">0,58 → <b class="ok">0,87</b></td><td class="num">0,59 → <b class="ok">0,86</b></td><td class="num"><span class="bad">0,38</span> → <b class="ok">0,84</b></td></tr>
+    <tr><td>F1 lane</td><td class="num">0,68 → 0,80</td><td class="num">0,73 → 0,82</td><td class="num">0,57 → 0,77</td></tr>
+    <tr><td>F1 road_curb</td><td class="num">0,88 → 0,91</td><td class="num"><span class="bad">0,00</span> → <b class="ok">0,88</b></td><td class="num"><span class="bad">0,00</span> → <b class="ok">0,87</b></td></tr>
+    <tr><td>F1 traffic_sign</td><td class="num"><span class="bad">0,17</span> → <b class="ok">0,92</b></td><td class="num">0,73 → 0,92</td><td class="num">0,34 → 0,92</td></tr>
+    <tr><td>Lane lệch TB (px) · tỉ lệ ≤ 5 px</td><td class="num">4,6 · 57% → 4,9 · 54%</td><td class="num">5,1 · 54% → 5,2 · 55%</td><td class="num"><span class="bad">7,1 · 26% → 7,0 · 26%</span></td></tr>
+    <tr><td>Kappa lane.style</td><td class="num">0,77 → 1,00</td><td class="num">0,87 → 1,00</td><td class="num">1,00 → 1,00</td></tr>
+    <tr><td>ID switch / 100 track-frame</td><td class="num">3,50 → <b class="ok">0,00</b></td><td class="num">2,73 → <b class="ok">0,00</b></td><td class="num">0,00 → 0,00</td></tr>
+  </table>
+  <p style="margin-top:12px">α (3 người) lane.style <b>0,890</b> [0,792; 0,976] → <b>1,000</b> [1,000; 1,000]; lane.color 1,000 cả hai vòng; flicker 0 ở cả 6 bản. Còn yếu: hình học lane tuananh↔hung, chỉ 26% điểm lệch ≤ 5 px ở cả hai vòng. Overlap không có đèn nên không đo được màu đèn (0 cặp).</p>
+  <div class="foot"><span>Nguồn: iaa_report.md (iaa_video, IoU ≥ 0,5; polyline ≤ 20 px)</span><span>WELCOME · Day 20</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">4 · Hai edge case → CR</p>
+  <h1>Hai luật mơ hồ (loại B) gây phần lớn bất đồng</h1>
+  <div class="cols">
+    <div class="box">
+      <h2>EC-08/09 · clip_086 f25, f40 · R-SIGN-02</h2>
+      <p>Lâm gán bảng tên trường (64–115 px) là biển chỉ dẫn; Tuấn Anh gán 3 biển xanh nhỏ (9–33 px); Hùng chỉ 1 biển.</p>
+      <p>traffic_sign F1 lam↔tuananh <b class="bad">0,17</b> (13 TP · 79 FP · 50 FN)</p>
+      <p><b>CR-02:</b> chỉ gán khi nhận ra ký hiệu QCVN 41 (P/R/W/I/S); bảng tên trường, cơ quan không gán.</p>
+      <p>Đã duyệt (Coach, form lớp). v1: F1 traffic_sign <b class="ok">0,92</b> ở cả 3 cặp (46 TP · 4 FP · 4 FN)</p>
+    </div>
+    <div class="box">
+      <h2>EC-12 · clip_086 · R-AMB-01 (mới)</h2>
+      <p>Bảng "vì sao chọn" trong v0 không ghi road_curb cho clip_086 → Hùng không gán vỉa.</p>
+      <p>road_curb F1 với Hùng <b class="bad">0,00</b> (FN 73 và 75) so với <b class="ok">0,88</b> giữa Lâm–Tuấn Anh</p>
+      <p><b>CR-04:</b> mọi clip gán đủ 5 lớp nếu phần tử xuất hiện; bảng lý do không giới hạn clip.</p>
+      <p>Đã duyệt (Coach, form lớp). v1: road_curb F1 với Hùng <b class="ok">0,88</b> và <b class="ok">0,87</b></p>
+    </div>
+  </div>
+  <p style="margin-top:18px">6 CR qua form lớp: CR-01 điểm đầu/cuối lane · CR-02 biển · CR-03 vật đứng yên bị che · CR-04 phạm vi lớp · CR-05 khi nào gán L2/R2 · CR-06 xe đổi làn. Đã duyệt: <b class="ok">6/6</b>, đều áp dụng ở guideline v1</p>
+  <div class="foot"><span>Nguồn: edge_cases.csv, cr_form.csv, iaa_report.md</span><span>WELCOME · Day 20</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">5 · Quyết định và bài học</p>
+  <h1>Quyết định: <span class="wait">✓ Release / ⏸ Hold / ↻ Rework — chờ gold_report</span></h1>
+  <div class="cols3">
+    <div class="stat"><div class="v"><span class="wait">…</span></div><div class="l">nhãn đã kiểm (≥ 60, 7 clip)</div></div>
+    <div class="stat"><div class="v"><span class="wait">…</span></div><div class="l">lỗi nặng</div></div>
+    <div class="stat"><div class="v"><span class="wait">…%</span></div><div class="l">lỗi chính (ngưỡng 5%)</div></div>
+    <div class="stat"><div class="v"><span class="wait">…</span></div><div class="l">F1 v1 so team-gold (TB 3 người)</div></div>
+  </div>
+  <div class="box">
+    <h2>Bài học</h2>
+    <p>Một dòng "lý do chọn lớp" bị đọc thành "phạm vi gán" đã làm F1 road_curb rơi từ <b>0,88</b> xuống <b>0,00</b> ở 2/3 cặp. Guideline phải tách rõ <b>luật</b> khỏi <b>giải thích</b>, và gán thử chung 3 frame trên overlap trước khi chốt v0.</p>
+  </div>
+  <div class="foot"><span>Nguồn: gold_report.md, qc2_sheet.csv, decision.md</span><span>WELCOME · Day 20</span></div>
+</section>
+
+</body>
+</html>
