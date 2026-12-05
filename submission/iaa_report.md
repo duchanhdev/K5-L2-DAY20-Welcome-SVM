@@ -89,7 +89,7 @@ CI bootstrap l岷 m岷玼 l岷 theo track-frame trong clip n脿y. C谩c frame li峄
 
 - `WELCOME_clip_086_hung.xml` 路 `9bbac8e9274d88abdc6234819e11338b9d63fe758df5942c909c90bd8c149953`
 - `WELCOME_clip_086_lam.xml` 路 `de66b2d9173ce4535304250dbb6af0f4836232ad7c123c4055a7323c73218392`
-- `WELCOME_clip_086_tuananh.xml` 路 `6fa32b6b8122028b7c641cadcac9df8baa2f9723806742032fa4b44619cfad61`
+- `WELCOME_clip_086_tuananh.xml` 路 `415f99774f115b8e7dc9b1eaabe2155259e218d77e21205b8c16da259f3fe11a`
 
 ## IAA v1
 
