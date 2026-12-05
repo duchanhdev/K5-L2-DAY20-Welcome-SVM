@@ -1,26 +1,33 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <annotations>
   <version>1.1</version>
   <meta>
     <task>
-      <id>29</id>
+      <id>12</id>
       <name>WELCOME_clip_126_hung</name>
       <size>50</size>
       <mode>interpolation</mode>
       <overlap>0</overlap>
-      <created>2026-12-05 02:02:30.456659+00:00</created>
-      <updated>2026-12-05 02:17:12.278213+00:00</updated>
+      <bugtracker></bugtracker>
+      <created>2026-12-04 09:48:48.418150+00:00</created>
+      <updated>2026-12-05 04:35:04.073466+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>49</stop_frame>
-      <frame_filter />
+      <frame_filter></frame_filter>
       <segments>
         <segment>
-          <id>30</id>
+          <id>12</id>
           <start>0</start>
           <stop>49</stop>
-          </segment>
+          <url>http://localhost:8080/api/tasks/12/dataset/export/api/jobs/12</url>
+        </segment>
       </segments>
+      <owner>
+        <username>hunghm</username>
+        <email>hung@gmail.com</email>
+      </owner>
+      <assignee></assignee>
       <labels>
         <label>
           <name>lane</name>
@@ -181,9 +188,9 @@ other</values>
       </original_size>
       <source>clip_126.mp4</source>
     </task>
-    <dumped>2026-12-05 02:18:12.801610+00:00</dumped>
+    <dumped>2026-12-05 08:09:41.698846+00:00</dumped>
   </meta>
-  <track id="0" label="road_curb" source="manual">
+  <track id="0" label="road_curb" source="file">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="296.30,607.60;348.40,585.70;439.80,547.00;531.96,503.00;587.40,478.60" z_order="0">
     </polyline>
     <polyline frame="1" keyframe="1" outside="0" occluded="0" points="336.70,586.10;370.60,573.20;417.00,551.10;566.91,487.00;582.20,480.30" z_order="0">
@@ -285,7 +292,7 @@ other</values>
     <polyline frame="49" keyframe="1" outside="0" occluded="0" points="57.02,693.00;162.70,657.00;430.71,549.00;468.02,537.00;603.82,477.00" z_order="0">
     </polyline>
   </track>
-  <track id="1" label="road_curb" source="manual">
+  <track id="1" label="road_curb" source="file">
     <polyline frame="22" keyframe="1" outside="0" occluded="0" points="904.75,489.00;797.99,484.00;788.53,472.00" z_order="0">
     </polyline>
     <polyline frame="23" keyframe="1" outside="0" occluded="0" points="947.40,491.00;813.90,482.60;772.90,477.00" z_order="0">
@@ -339,7 +346,7 @@ other</values>
     <polyline frame="47" keyframe="1" outside="1" occluded="0" points="1266.91,626.00;1256.55,614.00;1254.34,602.00;1244.16,590.00;804.23,462.00;792.44,450.00" z_order="0">
     </polyline>
   </track>
-  <track id="2" label="road_curb" source="manual">
+  <track id="2" label="road_curb" source="file">
     <polyline frame="47" keyframe="1" outside="0" occluded="0" points="876.70,481.40;856.20,473.10;840.80,467.30;818.80,460.40;803.80,456.00;791.60,450.10" z_order="0">
     </polyline>
     <polyline frame="48" keyframe="1" outside="0" occluded="0" points="912.90,491.30;887.10,481.30;866.50,475.90;840.20,465.70;823.90,461.60;803.80,454.00" z_order="0">
