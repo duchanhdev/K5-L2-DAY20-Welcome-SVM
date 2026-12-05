@@ -12,8 +12,7 @@ Mỗi thành viên điền phần tự chấm dưới tên tài khoản GitHub c
 
 1. F1 traffic_sign giữa lam↔tuananh trên `clip_086` thay đổi rõ nhất: **0,17 → 0,92** (13 TP / 79 FP / 50 FN → 46 TP / 4 FP / 4 FN), sau CR-02 (R-SIGN-02: chỉ gán biển nhận ra ký hiệu QCVN 41). Kèm theo: F1 gộp tuananh↔hung **0,38 → 0,84**, ID switch lam↔tuananh **3,50 → 0,00** / 100 track-frame.
 2. Khó nhất là **R-LANE-01 (CR-01)**, ví dụ `clip_086` f0: điểm xa của vạch R1 lệch 111 px giữa các bản (hung y=526, tuananh y=637). CR-01 đã được duyệt và F1 lane tuananh↔hung tăng 0,57 → 0,77. Nhưng độ lệch hình học gần như không đổi: 7,1 → 7,0 px, chỉ **26%** điểm lệch ≤ 5 px ở cả hai vòng. Luật về điểm đầu/cuối giúp hai bản khớp nhau, nhưng chưa giúp vẽ sát tâm vạch trong cảnh đêm, đường ướt.
-3. …
-   <!-- Gợi ý: lấy dòng quyết định trong gold_report.md: số nhãn đã kiểm, số lỗi nặng/chính, % lỗi chính, có nhãn ambiguous_pending không. -->
+3. Nhóm quyết định **Release**. Cỡ mẫu **60 nhãn đã kiểm** (12 ở clip_086, 8 ở mỗi clip riêng). Lỗi nặng: **0**. Lỗi chính: **1/60 = 1,7%**, dưới ngưỡng 5%. Lỗi nhẹ: **8** (QCV-23). Ca mơ hồ chờ CR: **0** (theo `gold_report.md` và `decision.md`). Với vai trò Guideline owner: không còn ca mơ hồ chờ CR, nên guideline v1 đủ ổn định để Release.
 
 ### doantunglam (Doãn Tùng Lâm · Data lead, annotator `lam`)
 
