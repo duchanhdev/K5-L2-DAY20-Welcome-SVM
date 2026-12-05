@@ -20,7 +20,7 @@ Mỗi thành viên điền phần tự chấm dưới tên tài khoản GitHub c
 <!-- BẢN NHÁP: Lâm xem và sửa trước khi nộp. -->
 
 1. Trên `clip_086`, F1 gộp lam↔tuananh tăng **0,58 → 0,87**. F1 traffic_sign lam↔tuananh tăng **0,17 → 0,92**. ID switch lam↔tuananh giảm **3,50 → 0,00** / 100 track-frame. α lane.style và lane.color đều đạt **1,000** ở v1 (v0: 0,890 và 1,000).
-2. Khó nhất với mình là **R-LANE-02 (CR-05 và CR-06)** trên `clip_011`. Track L1 #1 (f0–16) và L2 #9 (f22–49) có thể là cùng một vạch, chưa xác nhận trong CVAT. Bản v1 có 85 cảnh báo QCV-23 (hình nhảy > 10 px) và 8 cảnh báo QCV-21 (ID nhảy) cần mở CVAT kiểm. <!-- Lâm bổ sung ví dụ cụ thể nếu có. -->
+2. Khó nhất là **R-LANE-01 (CR-01)** về điểm đầu và điểm cuối của vạch. Ở `clip_086` f0, điểm đầu R1 của ba bản là lam (809, 636), hung (804, 633), tuananh (890, 719). Sau v1, lệch TB của cặp hung ↔ tuananh vẫn là 7,0 px và chỉ 26% điểm nằm trong ngưỡng 5 px. Với biển, ca khó nhất là **R-SIGN-02 (CR-02)** ở `clip_086` f22–49: lam gán bảng tên trường xanh f22–38 và biển xanh nhỏ f37–49, làm F1 traffic_sign lam ↔ tuananh chỉ 0,17. Lỗi này là của mình; sau CR-02 mình bỏ các track đó và F1 đạt 0,92.
 3. Nhóm quyết định **✓ Release**. Cỡ mẫu **60 nhãn đã kiểm**. Lỗi nặng: **0**. Lỗi chính: **1 trên 60 = 1,7%**, dưới ngưỡng 5%. Lỗi nhẹ: **8**. Ca mơ hồ chờ CR: **0** (theo `gold_report.md` và `decision.md`).
 
 ### plastma65 (Trần Tuấn Anh · Annotator `tuananh`)
