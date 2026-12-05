@@ -32,13 +32,27 @@ Một nhãn = bộ `clip, frame, track_id` trong XML v1 cuối. Lấy ở **đ�
 
 Clip ít nhãn hơn hạn mức thì lấy hết, phần thiếu bù sang `clip_086`.
 
-## 3. Ứng viên lỗi đã biết (check_tracks trên v1 hiện có, ngày 05/12)
+## 3. Ứng viên lỗi đã biết (check_tracks trên cả 9 file v1, ngày 05/12)
 
-Chỉ là **ứng viên**, phải mở CVAT xác nhận rồi mới ghi mã QC.
+Chỉ là **ứng viên**, phải mở CVAT xác nhận rồi mới ghi mã QC. Không có ứng viên QCV-22 (flicker) hay QCV-24 (vòng đời) ở file nào.
 
-- `clip_024_hung.xml`: 8 ứng viên QCV-21 (traffic_sign #1 nhảy 66–97 px ở f6–f8; #2 nhảy 42–103 px ở f4–f8; road_curb #4 dừng f45, #7 bắt đầu f46) và 9 ứng viên QCV-23 (crosswalk #0 nhảy 10–74 px ở f2–f10; road_curb #3 14,2 px ở f8). → đưa f6–f8 của #1, #2 và f46 của #7 vào mẫu.
-- `clip_126_hung.xml`: 0 ứng viên.
-- Các clip còn lại: chạy lại khi có v1: `py -m svmlab.check_tracks submission/cvat_export/v1/<file>.xml`.
+| File v1 | QCV-21 (chính) | QCV-23 (nhẹ) | Ứng viên cần xem |
+|---|---|---|---|
+| clip_011_lam | 8 | 85 | traffic_sign #3 f3–4 và #4 f6–11 nhảy 29–76 px; crosswalk #0 nhảy 544,6 px f3→f4 |
+| clip_024_hung | 8 | 9 | traffic_sign #1 f6–8 (66–97 px), #2 f4–8 (42–103 px); road_curb #4 dừng f45, #7 bắt đầu f46; crosswalk #0 f2–10 |
+| clip_086_hung | 1 | 0 | traffic_sign #1 nhảy 16 px f18→f19 (đoạn bị che, EC-10) |
+| clip_086_lam | 0 | 9 | lane #0, road_curb #2 nhảy 10–22 px |
+| clip_086_tuananh | 0 | 15 | lane #2 nhảy 10–21 px f4–36 |
+| clip_126_hung | 0 | 0 | — |
+| clip_157_tuananh | 0 | 11 | lane #6 f17, #7 f26–38; road_curb #11, #12 |
+| clip_233_lam | 2 | 36 | traffic_sign #8 nhảy 46 px f40, 135 px f42; lane #0, #1 nhảy 10–22 px |
+| clip_354_tuananh | 0 | 0 | — |
+
+Mẫu 48 nhãn trên 6 clip riêng đã chọn sẵn ở `drafts/qc_mau_60.csv` (đã đối chiếu từng frame/track có trong XML v1). Lưu ý:
+
+- Clip_126 chỉ có 3 track, nên lấy 3 frame/track thay vì 2.
+- 12 dòng clip_086 chọn sau khi có `WELCOME_clip_086_team-gold.xml`, vì `gold_compare` kiểm clip này theo team-gold.
+- Cột note bắt đầu bằng "CHƯA KIỂM". Xoá cụm này sau khi đã mở CVAT kiểm.
 
 ## 4. Cách điền `qc2_sheet.csv`
 
@@ -47,7 +61,7 @@ Chỉ là **ứng viên**, phải mở CVAT xác nhận rồi mới ghi mã QC.
 - Nhãn đạt: để trống `qc_code` và `severity`.
 - Có lỗi: điền đủ `qc_code`, `severity`, `rule_id` (đúng Rule ID trong guideline, ví dụ `R-TRK-01`).
   - QCV-21 ID (chính) · QCV-22 flicker thuộc tính (chính) · QCV-23 hình nhảy > 10 px (nhẹ) · QCV-24 vòng đời track (chính).
-- `ambiguous_pending=yes` khi nhãn còn bất đồng vì CR **chờ duyệt** (CR-01…CR-04); còn lại `no`.
+- `ambiguous_pending=no` cho mọi dòng: cả 6 CR (CR-01…CR-06) đã được duyệt và áp vào v1. Chỉ ghi `yes` nếu phát hiện ca mới chưa có rule và đã gửi CR mới.
 
 ## 5. Sau khi điền
 

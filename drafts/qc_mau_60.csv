@@ -1,0 +1,61 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+QC-001,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-002,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-003,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-004,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-005,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-006,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-007,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-008,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-009,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-010,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-011,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-012,clip_086,,,,,,,no,CHƯA KIỂM · chờ team-gold: chọn frame/track từ XML team-gold
+QC-013,clip_011,4,0,crosswalk,,,,no,"CHƯA KIỂM · ứng viên QCV-23: polygon nhảy 544,6 px f3→f4"
+QC-014,clip_011,5,1,lane,,,,no,CHƯA KIỂM · ứng viên QCV-23: polyline không chồng f4→f5
+QC-015,clip_011,25,2,lane,,,,no,CHƯA KIỂM · giữa clip; vạch bị xe buýt che f10–30
+QC-016,clip_011,40,8,lane,,,,no,CHƯA KIỂM · cuối clip
+QC-017,clip_011,10,5,road_curb,,,,no,CHƯA KIỂM · đầu clip
+QC-018,clip_011,45,7,road_curb,,,,no,CHƯA KIỂM · cuối clip
+QC-019,clip_011,37,10,traffic_light,,,,no,CHƯA KIỂM · màu đèn
+QC-020,clip_011,8,4,traffic_sign,,,,no,CHƯA KIỂM · ứng viên QCV-21: hộp nhảy 41 px f7→f8
+QC-021,clip_024,7,1,traffic_sign,,,,no,CHƯA KIỂM · ứng viên QCV-21: hộp nhảy 88 px f6→f7
+QC-022,clip_024,6,2,traffic_sign,,,,no,CHƯA KIỂM · ứng viên QCV-21: hộp nhảy 67 px f5→f6
+QC-023,clip_024,8,3,road_curb,,,,no,"CHƯA KIỂM · ứng viên QCV-23: 14,2 px f7→f8"
+QC-024,clip_024,30,4,road_curb,,,,no,CHƯA KIỂM · giữa clip; #4 dừng f45
+QC-025,clip_024,20,6,road_curb,,,,no,CHƯA KIỂM · giữa clip
+QC-026,clip_024,46,7,road_curb,,,,no,"CHƯA KIỂM · ứng viên QCV-21: #4 dừng f45, #7 bắt đầu f46"
+QC-027,clip_024,25,5,lane,,,,no,CHƯA KIỂM · giữa clip
+QC-028,clip_024,5,0,crosswalk,,,,no,"CHƯA KIỂM · ứng viên QCV-23: polygon nhảy 59,6 px f4→f5"
+QC-029,clip_126,2,0,road_curb,,,,no,"CHƯA KIỂM · đầu clip, chạng vạng"
+QC-030,clip_126,20,0,road_curb,,,,no,CHƯA KIỂM · giữa clip
+QC-031,clip_126,40,0,road_curb,,,,no,CHƯA KIỂM · cuối clip
+QC-032,clip_126,22,1,road_curb,,,,no,CHƯA KIỂM · frame đầu của track
+QC-033,clip_126,35,1,road_curb,,,,no,CHƯA KIỂM · giữa track
+QC-034,clip_126,45,1,road_curb,,,,no,CHƯA KIỂM · frame cuối của track
+QC-035,clip_126,47,2,road_curb,,,,no,CHƯA KIỂM · track 3 frame (ngưỡng R-TRK-04)
+QC-036,clip_126,49,2,road_curb,,,,no,CHƯA KIỂM · cuối clip
+QC-037,clip_157,33,4,traffic_sign,,,,no,CHƯA KIỂM · biển tròn dưới cầu vượt f30–36 (EC-01)
+QC-038,clip_157,10,3,traffic_sign,,,,no,CHƯA KIỂM · đầu clip
+QC-039,clip_157,46,5,traffic_sign,,,,no,CHƯA KIỂM · gần billboard f45 (EC-05)
+QC-040,clip_157,44,7,lane,,,,no,"CHƯA KIỂM · đổi làn f44 (EC-14, CR-06)"
+QC-041,clip_157,17,6,lane,,,,no,CHƯA KIỂM · ứng viên QCV-23: polyline không chồng f16→f17
+QC-042,clip_157,25,8,lane,,,,no,CHƯA KIỂM · giữa clip
+QC-043,clip_157,14,11,road_curb,,,,no,CHƯA KIỂM · ứng viên QCV-23: polyline không chồng f13→f14
+QC-044,clip_157,17,12,road_curb,,,,no,CHƯA KIỂM · ứng viên QCV-23: polyline không chồng f16→f17
+QC-045,clip_233,46,0,lane,,,,no,"CHƯA KIỂM · ứng viên QCV-23: 20,1 px f45→f46"
+QC-046,clip_233,3,1,lane,,,,no,CHƯA KIỂM · ứng viên QCV-23: polyline không chồng f2→f3
+QC-047,clip_233,25,3,lane,,,,no,CHƯA KIỂM · giữa clip
+QC-048,clip_233,10,2,road_curb,,,,no,CHƯA KIỂM · đầu clip; vạch trắng sát vỉa
+QC-049,clip_233,45,7,road_curb,,,,no,CHƯA KIỂM · cuối clip
+QC-050,clip_233,40,8,traffic_sign,,,,no,CHƯA KIỂM · ứng viên QCV-21: hộp nhảy 46 px f39→f40
+QC-051,clip_233,37,5,traffic_sign,,,,no,CHƯA KIỂM · giữa track
+QC-052,clip_233,47,6,crosswalk,,,,no,CHƯA KIỂM · vạch qua đường f45–49
+QC-053,clip_354,5,0,traffic_light,,,,no,"CHƯA KIỂM · đèn đỏ, đầu clip"
+QC-054,clip_354,40,0,traffic_light,,,,no,"CHƯA KIỂM · đèn đỏ, cuối clip"
+QC-055,clip_354,10,1,traffic_light,,,,no,CHƯA KIỂM · đèn mũi tên một hộp (EC-02)
+QC-056,clip_354,30,1,traffic_light,,,,no,CHƯA KIỂM · giữa clip
+QC-057,clip_354,20,2,traffic_sign,,,,no,CHƯA KIỂM · giữa clip
+QC-058,clip_354,45,3,traffic_sign,,,,no,CHƯA KIỂM · cuối clip
+QC-059,clip_354,25,4,crosswalk,,,,no,CHƯA KIỂM · giữa clip
+QC-060,clip_354,35,5,road_curb,,,,no,CHƯA KIỂM · cuối clip
