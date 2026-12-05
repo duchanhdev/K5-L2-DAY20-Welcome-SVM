@@ -40,6 +40,12 @@ Mỗi thành viên điền phần tự chấm dưới tên tài khoản GitHub c
    - Kappa `lane.style` = `lane.color` = **1,00** ở cả 3 người; flicker thuộc tính trong gold = **0**.
    - Quy mô: **5 track · 250 track-frame** (5 track × 50 frame).
 
+### hung096849 (Hoàng Mạnh Hùng · Annotator `hung`)
+
+1. Chỉ số thay đổi rõ nhất với mình là F1 `road_curb` giữa hung↔tuananh trên `clip_086`: **0,00 → 0,87**. Ở v0 mình không gán lề (FN 75). Ở v1 mình gán 79 track-frame khớp với Tuấn Anh (79 TP / 2 FP / 21 FN). Nhờ vậy F1 gộp hung↔tuananh tăng **0,38 → 0,84**.
+2. Khó nhất với mình là **R-AMB-01 (CR-04)**, ví dụ `clip_086` f0 (EC-12). Ở v0 mình chưa hiểu rõ guideline: mình tưởng chỉ gán lớp chính của clip (lane), nên bỏ cả lớp `road_curb`, trong khi lam gán 4 track và tuananh gán 3 track lề đường. Sang v1, CR-04 ghi rõ "gán đủ 5 lớp nếu xuất hiện", và đồng đội hỗ trợ mình gán đúng. F1 `road_curb` của mình so với team-gold đạt **1,00** (100 TP / 0 FP / 0 FN).
+3. Mình đồng ý với quyết định **✓ Release**. Cỡ mẫu **60 nhãn đã kiểm**. Lỗi nặng: **0**. Lỗi chính: **1/60 = 1,7%**, dưới ngưỡng 5%. Lỗi nhẹ: **8**. Ca mơ hồ chờ CR: **0**. F1 v1 của mình so với team-gold là **0,97**, ID switch **0,00** / 100 track-frame (theo `gold_report.md` và `decision.md`).
+
 ## Retro nhóm (3 điểm)
 
 1. **Bước nào trong quy trình nhóm muốn giữ lại? Vì sao?**
