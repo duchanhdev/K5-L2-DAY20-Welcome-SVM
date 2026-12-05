@@ -15,6 +15,14 @@ Nếu Coach thu trong repo, sao chép mẫu vào `submission/exit_ticket_retro.m
 3. …
    <!-- Gợi ý: lấy dòng quyết định trong gold_report.md: số nhãn đã kiểm, số lỗi nặng/chính, % lỗi chính, có nhãn ambiguous_pending không. -->
 
+### doantunglam (Doãn Tùng Lâm · Data lead, annotator `lam`)
+
+<!-- BẢN NHÁP: Lâm xem và sửa trước khi nộp. -->
+
+1. Trên `clip_086`, F1 gộp lam↔tuananh tăng **0,58 → 0,87**. F1 traffic_sign lam↔tuananh tăng **0,17 → 0,92**. ID switch lam↔tuananh giảm **3,50 → 0,00** / 100 track-frame. α lane.style và lane.color đều đạt **1,000** ở v1 (v0: 0,890 và 1,000).
+2. Khó nhất với mình là **R-LANE-02 (CR-05 và CR-06)** trên `clip_011`. Track L1 #1 (f0–16) và L2 #9 (f22–49) có thể là cùng một vạch, chưa xác nhận trong CVAT. Bản v1 có 85 cảnh báo QCV-23 (hình nhảy > 10 px) và 8 cảnh báo QCV-21 (ID nhảy) cần mở CVAT kiểm. <!-- Lâm bổ sung ví dụ cụ thể nếu có. -->
+3. <!-- chờ gold_report.md: số nhãn đã kiểm, lỗi nặng/chính, % lỗi chính, quyết định Release/Hold/Rework. -->
+
 ### plastma65 (Trần Tuấn Anh · Annotator `tuananh`)
 
 1. F1 gộp tuananh↔hung trên `clip_086` tăng rõ nhất: **0,38 → 0,84**. Phần lớn nhờ road_curb tuananh↔hung **0,00 → 0,87** (v0 hung không gán lề, FN 75; v1 áp CR-04/R-AMB-01). Riêng bản của mình với lam: F1 traffic_sign **0,17 → 0,92**, ID switch **3,50 → 0,00** / 100 track-frame.
