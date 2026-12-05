@@ -1,4 +1,4 @@
-# Guideline v0 · Nhóm WELCOME · Road v2.0 · Ngày …
+# Guideline v0 · Nhóm WELCOME · Road v2.0 · Ngày 04/12/2026
 
 > Tối đa một trang. Chỉ gán phần tử đường, **không gán xe, người**. Clip 10 s · 5 fps · 50 frame · 1280×720. CVAT **Track mode**, xuất CVAT for video 1.1. Pre-label (YOLOE-26s-seg) chỉ có `traffic_light`/`traffic_sign` và luôn để `group=other`: **phải sửa**, không nhận nguyên.
 
