@@ -20,3 +20,6 @@ venv/
 .DS_Store
 Thumbs.db
 .env
+
+# Gói clip tải về (không commit, chỉ giữ trên máy)
+*.zip

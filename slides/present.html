@@ -115,14 +115,14 @@
       <p>Lâm gán bảng tên trường (64–115 px) là biển chỉ dẫn; Tuấn Anh gán 3 biển xanh nhỏ (9–33 px); Hùng chỉ 1 biển.</p>
       <p>traffic_sign F1 lam↔tuananh <b class="bad">0,17</b> (13 TP · 79 FP · 50 FN)</p>
       <p><b>CR-02:</b> chỉ gán khi nhận ra ký hiệu QCVN 41 (P/R/W/I/S); bảng tên trường, cơ quan không gán.</p>
-      <p>Đã duyệt (Coach, form lớp). v1: F1 traffic_sign <b class="ok">0,92</b> ở cả 3 cặp (46 TP · 4 FP · 4 FN)</p>
+      <p>Đã duyệt (form lớp). v1: F1 traffic_sign <b class="ok">0,92</b> ở cả 3 cặp (46 TP · 4 FP · 4 FN)</p>
     </div>
     <div class="box">
       <h2>EC-12 · clip_086 · R-AMB-01 (mới)</h2>
       <p>Bảng "vì sao chọn" trong v0 không ghi road_curb cho clip_086 → Hùng không gán vỉa.</p>
       <p>road_curb F1 với Hùng <b class="bad">0,00</b> (FN 73 và 75) so với <b class="ok">0,88</b> giữa Lâm–Tuấn Anh</p>
       <p><b>CR-04:</b> mọi clip gán đủ 5 lớp nếu phần tử xuất hiện; bảng lý do không giới hạn clip.</p>
-      <p>Đã duyệt (Coach, form lớp). v1: road_curb F1 với Hùng <b class="ok">0,88</b> và <b class="ok">0,87</b></p>
+      <p>Đã duyệt (form lớp). v1: road_curb F1 với Hùng <b class="ok">0,88</b> và <b class="ok">0,87</b></p>
     </div>
   </div>
   <p style="margin-top:18px">6 CR qua form lớp: CR-01 điểm đầu/cuối lane · CR-02 biển · CR-03 vật đứng yên bị che · CR-04 phạm vi lớp · CR-05 khi nào gán L2/R2 · CR-06 xe đổi làn. Đã duyệt: <b class="ok">6/6</b>, đều áp dụng ở guideline v1</p>
@@ -132,16 +132,26 @@
 <!-- 5 -->
 <section class="slide">
   <p class="kicker">5 · Quyết định và bài học</p>
-  <h1>Quyết định: <span class="wait">✓ Release / ⏸ Hold / ↻ Rework — chờ gold_report</span></h1>
+  <h1>Quyết định: <b class="ok">✓ Release</b> — 60 nhãn, 0 lỗi nặng, 1 lỗi chính (1,7%)</h1>
   <div class="cols3">
-    <div class="stat"><div class="v"><span class="wait">…</span></div><div class="l">nhãn đã kiểm (≥ 60, 7 clip)</div></div>
-    <div class="stat"><div class="v"><span class="wait">…</span></div><div class="l">lỗi nặng</div></div>
-    <div class="stat"><div class="v"><span class="wait">…%</span></div><div class="l">lỗi chính (ngưỡng 5%)</div></div>
-    <div class="stat"><div class="v"><span class="wait">…</span></div><div class="l">F1 v1 so team-gold (TB 3 người)</div></div>
+    <div class="stat"><div class="v">60</div><div class="l">nhãn đã kiểm (≥ 60, đủ 7 clip)</div></div>
+    <div class="stat"><div class="v ok">0</div><div class="l">lỗi nặng (severe)</div></div>
+    <div class="stat"><div class="v">1,7%</div><div class="l">lỗi chính (1/60, ngưỡng 5%)</div></div>
+    <div class="stat"><div class="v ok">0,92</div><div class="l">F1 v1 so team-gold (TB 3 người)</div></div>
   </div>
-  <div class="box">
-    <h2>Bài học</h2>
-    <p>Một dòng "lý do chọn lớp" bị đọc thành "phạm vi gán" đã làm F1 road_curb rơi từ <b>0,88</b> xuống <b>0,00</b> ở 2/3 cặp. Guideline phải tách rõ <b>luật</b> khỏi <b>giải thích</b>, và gán thử chung 3 frame trên overlap trước khi chốt v0.</p>
+  <div class="cols">
+    <div class="box">
+      <h2>Số liệu chốt</h2>
+      <p>QC 2: 60 nhãn · 0 nặng · 1 chính (1,7%) · 8 nhẹ (QCV-23) · 0 ca mơ hồ chờ CR</p>
+      <p>F1 v1 so team-gold: hung <b>0,97</b> · lam <b>0,92</b> · tuananh <b>0,86</b> → TB <b>0,92</b> = 15/15 điểm F1</p>
+      <p>Kappa thuộc tính so gold: lane.style 1,00 · lane.color 1,00 · ID switch 0</p>
+      <p>Team-gold do Reviewer phân xử: 5 track · 250 track-frame · 0 frame chọn nhãn đơn lẻ · 0 flicker</p>
+    </div>
+    <div class="box">
+      <h2>Bài học</h2>
+      <p>Một dòng "lý do chọn lớp" bị đọc thành "phạm vi gán" đã làm F1 road_curb rơi từ <b>0,88</b> xuống <b>0,00</b> ở 2/3 cặp. Guideline phải tách rõ <b>luật</b> khỏi <b>giải thích</b>, và gán thử chung 3 frame trên overlap trước khi chốt v0.</p>
+      <p>Rủi ro còn lại: 2/7 clip ban đêm/twilight · 8 lỗi nhẹ chưa sửa · chưa làm mờ mặt và biển số.</p>
+    </div>
   </div>
   <div class="foot"><span>Nguồn: gold_report.md, qc2_sheet.csv, decision.md</span><span>WELCOME · Day 20</span></div>
 </section>
