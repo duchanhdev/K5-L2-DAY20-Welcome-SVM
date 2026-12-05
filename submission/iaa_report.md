@@ -87,7 +87,7 @@ CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame li�
 
 ### Tệp đầu vào (SHA-256)
 
-- `WELCOME_clip_086_hung.xml` · `9bbac8e9274d88abdc6234819e11338b9d63fe758df5942c909c90bd8c149953`
+- `WELCOME_clip_086_hung.xml` · `48287de791b11ce43737476275c5be31a78227838389fd7924c666b52a7f0d47`
 - `WELCOME_clip_086_lam.xml` · `de66b2d9173ce4535304250dbb6af0f4836232ad7c123c4055a7323c73218392`
 - `WELCOME_clip_086_tuananh.xml` · `415f99774f115b8e7dc9b1eaabe2155259e218d77e21205b8c16da259f3fe11a`
 
@@ -178,7 +178,7 @@ CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame li�
 
 ### Tệp đầu vào (SHA-256)
 
-- `WELCOME_clip_086_hung.xml` · `6f158ffc5abf2aa05a0fd6d4268eb69c162d4864cda09acfefd0e808e08f9dab`
+- `WELCOME_clip_086_hung.xml` · `2b18fa24badae1b847ef5d655db2502bc7a682a1bb032922fd57d493f27a00e7`
 - `WELCOME_clip_086_lam.xml` · `96476b1156bc0329d917b207e998e51957c4629418dc18ae9a242e8f6b287fdd`
 - `WELCOME_clip_086_tuananh.xml` · `72129d2f7fa7a7f05f6791d059bdcb92ed4afc1aaeb553be58946e1443fe3b0a`
 
