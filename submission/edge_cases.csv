@@ -1,7 +1,14 @@
 ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
-EC-01,clip_157,30,"Biển tròn viền đỏ treo dưới cầu vượt; pre-label #0 gán traffic_light, track tắt/bật f30-36","traffic_sign | traffic_light",B,R-SIGN-02,,đã chốt ở v0: traffic_sign
-EC-02,clip_354,10,"Đèn mũi tên đỏ rẽ trái nằm chung thân với đèn tròn (x≈585); pre-label tách thành 3 track #2 #7 #8","một hộp cả thân đèn | hai hộp riêng",B,R-SIGN-02,,đã chốt ở v0: một hộp cả thân đèn
-EC-03,clip_243,0,"Biển xanh nhỏ (tên đường/số nhà) trên cây bên phải; pre-label #0 gán traffic_sign group=other","information | không gán",B,R-SIGN-02,,đã chốt ở v0: không gán
-EC-04,clip_354,0,"Hai vật tròn tối sát mép trái trên cột sơn đỏ-trắng là mặt sau biển tròn; pre-label #3-#6 gán traffic_light","traffic_light | traffic_sign | không gán",A,R-SIGN-02,,đã chốt ở v0: không gán (mặt sau biển)
-EC-05,clip_157,45,"Biển quảng cáo trên cầu vượt; pre-label #1 f45-48 gán traffic_sign hộp rộng 551 px","traffic_sign | không gán",A,R-SIGN-02,,đã chốt ở v0: không gán
-EC-06,clip_086,40,"Đêm, mặt đường ướt: vạch làn bị xe máy che gần hết, có vệt phản chiếu đèn hậu đỏ dễ nhầm là vạch","vẽ liền qua chỗ che | dừng track | không vẽ",,R-LANE-01,,mở
+EC-01,clip_157,30,"Biển tròn viền đỏ treo dưới cầu vượt; pre-label #0 gán traffic_light, track tắt/bật f30-36",traffic_sign | traffic_light,B,R-SIGN-02,,đã chốt ở v0: traffic_sign
+EC-02,clip_354,10,Đèn mũi tên đỏ rẽ trái nằm chung thân với đèn tròn (x≈585); pre-label tách thành 3 track #2 #7 #8,một hộp cả thân đèn | hai hộp riêng,B,R-SIGN-02,,đã chốt ở v0: một hộp cả thân đèn
+EC-03,clip_243,0,Biển xanh nhỏ (tên đường/số nhà) trên cây bên phải; pre-label #0 gán traffic_sign group=other,information | không gán,B,R-SIGN-02,,đã chốt ở v0: không gán
+EC-04,clip_354,0,Hai vật tròn tối sát mép trái trên cột sơn đỏ-trắng là mặt sau biển tròn; pre-label #3-#6 gán traffic_light,traffic_light | traffic_sign | không gán,A,R-SIGN-02,,đã chốt ở v0: không gán (mặt sau biển)
+EC-05,clip_157,45,Biển quảng cáo trên cầu vượt; pre-label #1 f45-48 gán traffic_sign hộp rộng 551 px,traffic_sign | không gán,A,R-SIGN-02,,đã chốt ở v0: không gán
+EC-06,clip_086,40,"Đêm, mặt đường ướt: vạch làn bị xe máy che gần hết, có vệt phản chiếu đèn hậu đỏ dễ nhầm là vạch",vẽ liền qua chỗ che | dừng track | không vẽ,B,R-LANE-02,CR-05,chờ CR
+EC-07,clip_086,0,"Điểm đầu vạch R1 trắng đứt lệch: lam (809,636), hung (804,633), tuananh kéo xuống đáy ảnh (890,719); hung vẽ L1 chỉ 2 điểm. Lane lệch TB tuananh↔hung 7,1 px, chỉ 26% ≤ 5 px; F1 lane 0,57–0,73",bắt đầu ở vết vạch gần nhất | kéo xuống đáy ảnh,B,R-LANE-01,CR-01,chờ CR
+EC-08,clip_086,25,"Bảng tên trường xanh (x≈911, 64–115 px): lam #10 gán traffic_sign information f22–38; tuananh, hung không gán",information | không gán,B,R-SIGN-02,CR-02,chờ CR
+EC-09,clip_086,40,"Biển xanh nhỏ trên vỉa hè: tuananh #1 (f37–48), #2 (f24–46), #3 (f32–49, rộng 9–11 px) gán information; lam, hung không gán. traffic_sign F1 lam↔tuananh 0,17 (13 TP / 79 FP / 50 FN)",information | không gán,B,R-SIGN-02,CR-02,chờ CR
+EC-10,clip_086,18,"Biển cấm bị xe che f18–26 (9 frame): lam kết thúc #3 ở f17, mở #12 từ f27; hung giữ một track #1 f0–49 có 8 frame occluded",giữ một track + occluded | kết thúc rồi mở track mới,B,R-TRK-03,CR-03,chờ CR
+EC-11,clip_086,3,"lam tách vạch R1 trắng đứt thành #0 (f0–6), #4 (f3–21), #13 (f30–34, ghi style=solid); tuananh một track #5 f0–45. ID switch lam↔tuananh 5 (3,50/100 track-frame), kappa lane.style 0,77",một track dashed | nhiều track,A,R-TRK-01,,lam sửa ở vòng 2 theo v0
+EC-12,clip_086,0,"hung không gán road_curb trên overlap; lam 4 track, tuananh 3 track lề đường. road_curb F1 lam↔hung 0,00 (FN 73), tuananh↔hung 0,00 (FN 75); lam↔tuananh 0,88",gán đủ 5 lớp mọi clip | chỉ lớp chính của clip,B,R-AMB-01,CR-04,chờ CR
+EC-13,clip_086,6,"lam gán thêm vạch ngắn L2 trắng liền (#5 f6–11, #6 f10–13) và R2 vàng liền (#8 f12–17); tuananh, hung không gán",gán L2/R2 | không gán,B,R-LANE-02,CR-05,chờ CR
