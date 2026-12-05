@@ -24,7 +24,7 @@ Mỗi thành viên điền phần tự chấm dưới tên tài khoản GitHub c
 
 1. F1 gộp tuananh↔hung trên `clip_086` tăng rõ nhất: **0,38 → 0,84**. Phần lớn nhờ road_curb tuananh↔hung **0,00 → 0,87** (v0 hung không gán lề, FN 75; v1 áp CR-04/R-AMB-01). Riêng bản của mình với lam: F1 traffic_sign **0,17 → 0,92**, ID switch **3,50 → 0,00** / 100 track-frame.
 2. Khó nhất với mình là **R-SIGN-02 (CR-02)**, `clip_086` f24–49: v0 mình gán 3 biển xanh chỉ dẫn nhỏ (≈ 10–16 px, ca EC-09), ban đêm không đọc được ký hiệu nên không chắc là biển QCVN 41 hay bảng hiệu. 3 track này gây phần lớn trong 79 FP traffic_sign lam↔tuananh. CR-02 được duyệt (không nhận ra ký hiệu thì không gán), v1 mình bỏ 3 track, chỉ giữ biển cấm đỗ f0–49 (occluded f18–27 theo CR-03) → F1 traffic_sign 0,92.
-3. … <!-- chờ gold_report.md của Hạnh: số nhãn đã kiểm, lỗi nặng/chính, % lỗi chính, quyết định -->
+3. Nhóm quyết định **✓ Release**. Cỡ mẫu **60 nhãn đã kiểm** (12 ở `clip_086`, 8 ở mỗi clip riêng, gồm `clip_157` và `clip_354` của mình). Lỗi nặng: **0**. Lỗi chính: **1/60 = 1,7%**, dưới ngưỡng 5%. Lỗi nhẹ: **8** (QCV-23). Ca mơ hồ chờ CR: **0** (theo `gold_report.md`, `decision.md`). Bản v1 `clip_086` của mình so team-gold: F1 **0,86** (traffic_sign 0,98, road_curb 0,87, lane 0,79), ID switch **0**, kappa lane.style/lane.color **1,00**.
 
 ### duchanhdev (Nguyễn Đức Hạnh · Reviewer/QA · đo IAA, dựng team-gold, QC 2)
 
