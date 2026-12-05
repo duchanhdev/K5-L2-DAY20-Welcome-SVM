@@ -1,6 +1,6 @@
 # Changelog guideline v0 → v1
 
-Mỗi dòng trỏ tới một đề xuất (CR) đã được Coach duyệt trên form lớp. Chi tiết bằng chứng ở `cr_form.csv` và `edge_cases.csv`.
+Mỗi dòng trỏ tới một đề xuất (CR) đã được duyệt trên form lớp. Chi tiết bằng chứng ở `cr_form.csv` và `edge_cases.csv`.
 
 | Rule ID | Thay đổi (thêm / sửa / bỏ) | CR | Lý do (có số liệu) |
 |---|---|---|---|
